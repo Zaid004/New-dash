@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stacks Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        body { font-family: 'Cairo', sans-serif; background-color: #FDF8F9; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // مكون الأيقونة ليعمل بدون Import
+        const Icon = ({ name, className }) => {
+            useEffect(() => { lucide.createIcons(); }, []);
+            return <i data-lucide={name} className={className}></i>;
+        };
+
+        function App() {
+            const [activeTab, setActiveTab] = useState('dashboard');
+            const theme = { primary: '#67546A', bg: '#FDF8F9', white: '#FFFFFF' };
+
+            return (
+                <div className="min-h-screen flex flex-col items-center justify-center p-4">
+                    <div className="bg-white p-8 rounded-[2.5rem] shadow-xl text-center max-w-md w-full border border-purple-100">
+                        <div className="w-20 h-20 bg-[#67546A] rounded-full flex items-center justify-center mx-auto mb-4 text-white text-3xl font-bold">S</div>
+                        <h1 className="text-2xl font-bold text-[#67546A] mb-2 tracking-widest">STACKS</h1>
+                        <p className="text-gray-500 mb-6 text-sm">أهلاً بك في لوحة تحكم الرواتب</p>
+                        
+                        <div className="space-y-3">
+                            <button onClick={() => alert('سيتم فتح الحاسبة')} className="w-full py-4 bg-[#67546A] text-white rounded-2xl font-bold shadow-lg active:scale-95 transition-all">حاسبة يونايتد سكشنز</button>
+                            <button onClick={() => alert('سيتم فتح الرواتب')} className="w-full py-4 border-2 border-[#67546A] text-[#67546A] rounded-2xl font-bold active:scale-95 transition-all">حاسبة الموظفين</button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
